@@ -10,7 +10,7 @@ ART_FOLDER = ""  # ПУТЬ К ДИРЕКТОРИИ С ФАЙЛАМИ
 
 def parse_escape_codes(text):
     """Преобразует строковые escape-последовательности в настоящие коды"""
-    return text.encode().decode('unicode_escape')
+    return text.replace('\\033', '\x1b')
 
 def load_random_art():
     """Загружает случайный ASCII-арт из папки"""
